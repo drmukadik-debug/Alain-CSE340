@@ -516,3 +516,137 @@ a:hover {
         text-align: center;
     }
 }
+
+
+/* ========================================
+   CATEGORY FORMS
+======================================== */
+
+.category-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.category-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.category-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.category-form input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+.category-form input:focus {
+    outline: 2px solid #2c5f2d;
+    border-color: #2c5f2d;
+}
+
+.category-form .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.category-form .submit-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #2c5f2d;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-form .submit-btn:hover {
+    background-color: #214923;
+}
+
+.category-form .cancel-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #2c5f2d;
+    border-radius: 5px;
+    color: #2c5f2d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.category-form .cancel-btn:hover {
+    background-color: #f0f5f0;
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+    .category-form {
+        width: 100%;
+    }
+
+    .category-form .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-form .submit-btn,
+    .category-form .cancel-btn {
+        text-align: center;
+    }
+}
+
+/* CATEGORY DETAILS ACTIONS */
+
+.category-actions {
+    margin: 1rem 0 2rem;
+}
+
+.edit-btn {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    background-color: #2c5f2d;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.edit-btn:hover {
+    background-color: #214923;
+}
+
+/* NEW CATEGORY BUTTON */
+
+.category-page-actions {
+    margin-top: 1.5rem;
+}
+
+.new-category-btn {
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    background-color: #2c5f2d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.new-category-btn:hover {
+    background-color: #214923;
+}
+
+.new-category-btn:focus {
+    outline: 3px solid #8bc34a;
+    outline-offset: 3px;
+}

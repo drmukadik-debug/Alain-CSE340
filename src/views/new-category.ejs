@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<main class="container page-content">
+
+    <h1><%= title %></h1>
+
+    <form action="/new-category" method="POST" class="category-form">
+
+        <div class="form-group">
+            <label for="categoryName">Category Name</label>
+            <input
+                type="text"
+                id="categoryName"
+                name="categoryName"
+                required
+                maxlength="100"
+                placeholder="Enter category name"
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">
+                Create Category
+            </button>
+
+            <a href="/categories" class="cancel-btn">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,13 +1,20 @@
 
 <%- include('partials/header') %>
 
-<main>
+<main class="container page-content">
     <h1><%= title %></h1>
 
     <% if (category) { %>
         <h2><%= category.category_name %></h2>
 
+        <div class="category-actions">
+            <a href="/edit-category/<%= category.category_id %>" class="edit-btn">
+                Edit Category
+            </a>
+        </div>
+
         <% if (projects.length > 0) { %>
+            <h3>Service Projects</h3>
             <ul>
                 <% projects.forEach(project => { %>
                     <li>
