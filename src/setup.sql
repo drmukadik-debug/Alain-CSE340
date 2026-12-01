@@ -222,5 +222,68 @@ WHERE
     OR (p.title = 'Orphanage Support Project' AND c.category_name = 'Health and Social Support')
     OR (p.title = 'Elderly Care Assistance' AND c.category_name = 'Health and Social Support')
     OR (p.title = 'Community Food Distribution' AND c.category_name = 'Food Security')
-    OR (p.title = 'Youth Volunteer Program' AND c.category_name = 'Community Development');
+    OR (p.title = 'Youth Volunteer Program' AND c.category_name = 'Community Development')
 ON CONFLICT (project_id, category_id) DO NOTHING;
+
+
+-- =========================================
+-- W05: Authentication and Authorization
+-- =========================================
+
+-- Create roles table
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+-- Insert default roles
+INSERT INTO roles (role_name, role_description)
+VALUES
+    ('Admin', 'Administrator with full system access'),
+    ('Manager', 'Manages organizations and service projects'),
+    ('Volunteer', 'Participates in community service projects'),
+    ('user', 'Default role for registered users')
+ON CONFLICT (role_name) DO NOTHING;
+
+
+-- Create account table
+CREATE TABLE account (
+    account_id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role_id INTEGER NOT NULL,
+    CONSTRAINT fk_role
+        FOREIGN KEY (role_id)
+        REFERENCES roles (role_id)
+);
+
+
+-- Link organizations to accounts
+CREATE TABLE organization_account (
+    organization_id INTEGER NOT NULL,
+    account_id INTEGER NOT NULL,
+    PRIMARY KEY (organization_id, account_id),
+    FOREIGN KEY (organization_id)
+        REFERENCES organization (organization_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (account_id)
+        REFERENCES account (account_id)
+        ON DELETE CASCADE
+);
+
+
+-- Link service projects to accounts
+CREATE TABLE service_project_account (
+    project_id INTEGER NOT NULL,
+    account_id INTEGER NOT NULL,
+    PRIMARY KEY (project_id, account_id),
+    FOREIGN KEY (project_id)
+        REFERENCES service_project (project_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (account_id)
+        REFERENCES account (account_id)
+        ON DELETE CASCADE
+);

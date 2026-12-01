@@ -34,6 +34,11 @@ import {
     categoryValidation
 } from './controllers/categories.js';
 
+import {
+  showUserRegistrationForm,
+  processUserRegistrationForm,
+} from './controllers/users.js'
+
 import { testErrorPage } from './controllers/errors.js';
 import { organizationValidation } from './validators/organization-validation.js';
 
@@ -91,6 +96,11 @@ router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
 router.get('/new-project', showNewProjectForm);
 router.get('/edit-project/:id', showEditProjectForm);
+
+// User registration routes
+router.get('/register', showUserRegistrationForm)
+router.post('/register', processUserRegistrationForm)
+
 
 router.post(
     '/new-project',
