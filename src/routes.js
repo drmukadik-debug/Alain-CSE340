@@ -37,6 +37,11 @@ import {
 import {
   showUserRegistrationForm,
   processUserRegistrationForm,
+  showLoginForm,
+  processLoginForm,
+  processLogout,
+  requireLogin,
+  showDashboard,
 } from './controllers/users.js'
 
 import { testErrorPage } from './controllers/errors.js';
@@ -101,6 +106,13 @@ router.get('/edit-project/:id', showEditProjectForm);
 router.get('/register', showUserRegistrationForm)
 router.post('/register', processUserRegistrationForm)
 
+// User login routes
+router.get('/login', showLoginForm)
+router.post('/login', processLoginForm)
+router.get('/logout', processLogout)
+
+// Protected dashboard route
+router.get('/dashboard', requireLogin, showDashboard)
 
 router.post(
     '/new-project',

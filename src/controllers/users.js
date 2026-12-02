@@ -1,11 +1,12 @@
-
 import bcrypt from 'bcrypt'
-import { createUser } from '../models/users.js'
+import { createUser, authenticateUser } from '../models/users.js'
 
+// Show registration form
 const showUserRegistrationForm = (req, res) => {
   res.render('register', { title: 'Register' })
 }
 
+// Process registration
 const processUserRegistrationForm = async (req, res) => {
   const { name, email, password } = req.body
 
@@ -24,4 +25,78 @@ const processUserRegistrationForm = async (req, res) => {
   }
 }
 
-export { showUserRegistrationForm, processUserRegistrationForm }
+// Show login form
+const showLoginForm = (req, res) => {
+  res.render('login', { title: 'Login' })
+}
+
+// Process login
+const processLoginForm = async (req, res) => {
+  const { email, password } = req.body
+
+  try {
+    const user = await authenticateUser(email, password)
+
+    if (user) {
+      req.session.user = user
+      req.flash('success', 'Login successful!')
+
+      if (res.locals.NODE_ENV === 'development') {
+        console.log('User logged in:', user)
+      }
+
+      res.redirect('/dashboard')
+    } else {
+      req.flash('error', 'Invalid email or password.')
+      res.redirect('/login')
+    }
+  } catch (error) {
+    console.error('Error during login:', error)
+    req.flash('error', 'An error occurred during login. Please try again.')
+    res.redirect('/login')
+  }
+}
+
+// Process logout
+const processLogout = (req, res) => {
+  delete req.session.user
+
+  req.flash('success', 'Logout successful!')
+  res.redirect('/login')
+}
+
+// Middleware to protect routes
+const requireLogin = (req, res, next) => {
+  if (!req.session || !req.session.user) {
+    req.flash(
+      'error',
+      'You must be logged in to access that page.',
+    )
+    return res.redirect('/login')
+  }
+
+  next()
+}
+
+// Show protected dashboard
+const showDashboard = (req, res) => {
+  const user = req.session.user
+
+  const name = `${user.first_name} ${user.last_name}`
+
+  res.render('dashboard', {
+    title: 'Dashboard',
+    name: name,
+    email: user.email,
+  })
+}
+
+export {
+  showUserRegistrationForm,
+  processUserRegistrationForm,
+  showLoginForm,
+  processLoginForm,
+  processLogout,
+  requireLogin,
+  showDashboard,
+}
