@@ -31,18 +31,19 @@ const createUser = async (name, email, passwordHash) => {
   return result.rows[0].account_id
 }
 
-// Find a user by email
+// Find user by mail
 const findUserByEmail = async (email) => {
   const sql = `
     SELECT
-      account_id,
-      first_name,
-      last_name,
-      email,
-      password AS password_hash,
-      role_id
-    FROM account
-    WHERE email = $1
+      a.account_id,
+      a.first_name,
+      a.last_name,
+      a.email,
+      a.password AS password_hash,
+      r.role_name
+    FROM account a
+    JOIN roles r ON a.role_id = r.role_id
+    WHERE a.email = $1
   `
 
   const queryParams = [email]
@@ -54,6 +55,7 @@ const findUserByEmail = async (email) => {
 
   return result.rows[0]
 }
+
 
 // Verify password using bcrypt
 const verifyPassword = async (password, passwordHash) => {
