@@ -1,15 +1,76 @@
 
 <%- include('partials/header') %>
 
-<main>
-    <h1><%= title %></h1>
+<main class="dashboard-container">
 
-    <h2>Dashboard</h2>
+    <section class="dashboard-heading">
+        <p class="eyebrow">SERVICE NETWORK</p>
 
-    <p>Name: <%= name %></p>
+        <h1>My Dashboard</h1>
 
-    <p>Email: <%= email %></p>
+        <p>
+            Welcome back! Manage your account and access
+            your available features.
+        </p>
+    </section>
+
+    <section class="dashboard-profile">
+
+        <div class="profile-icon">
+            <span><%= name.charAt(0).toUpperCase() %></span>
+        </div>
+
+        <div class="profile-information">
+            <h2>My Profile</h2>
+
+            <p class="profile-name"><%= name %></p>
+
+            <p class="profile-email"><%= email %></p>
+
+            <span class="account-status">Active Account</span>
+        </div>
+
+    </section>
+
+    <% if (isAdmin) { %>
+
+        <section class="dashboard-admin">
+
+            <div class="admin-heading">
+                <h2>Administration</h2>
+
+                <p>
+                    Manage users and access administrative
+                    features of Service Network.
+                </p>
+            </div>
+
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <span>👥</span>
+                </div>
+
+                <div class="admin-card-content">
+                    <h3>Manage Users</h3>
+
+                    <p>
+                        View all registered users and their
+                        assigned roles.
+                    </p>
+                </div>
+
+                <a href="/users" class="btn">
+                    View Users
+                </a>
+
+            </div>
+
+        </section>
+
+    <% } %>
 
 </main>
 
 <%- include('partials/footer') %>
+

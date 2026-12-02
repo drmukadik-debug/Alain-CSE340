@@ -85,4 +85,22 @@ const authenticateUser = async (email, password) => {
   return userWithoutPassword
 }
 
-export { createUser, authenticateUser }
+
+const getAllUsers = async () => {
+    const sql = `
+        SELECT
+            a.account_id,
+            a.first_name,
+            a.last_name,
+            a.email,
+            r.role_name
+        FROM account a
+        JOIN roles r ON a.role_id = r.role_id
+        ORDER BY a.account_id ASC
+    `
+
+    const result = await pool.query(sql)
+    return result.rows
+}
+
+export { createUser, authenticateUser, getAllUsers }

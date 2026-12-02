@@ -1,35 +1,152 @@
 
 <%- include('partials/header') %>
 
-<main class="container page-content">
-    <h1><%= title %></h1>
+<main class="category-details-container">
+
+    <section class="category-details-heading">
+
+        <p class="eyebrow">SERVICE NETWORK</p>
+
+        <h1><%= title %></h1>
+
+        <p>
+            Discover the service projects associated with this category
+            and explore opportunities to make a difference.
+        </p>
+
+    </section>
 
     <% if (category) { %>
-        <h2><%= category.category_name %></h2>
 
-        <div class="category-actions">
-            <a href="/edit-category/<%= category.category_id %>" class="edit-btn">
-                Edit Category
+        <section class="category-information-card">
+
+            <div class="category-information-icon">
+                <span>🌱</span>
+            </div>
+
+            <div class="category-information-content">
+
+                <p class="category-label">SERVICE CATEGORY</p>
+
+                <h2><%= category.category_name %></h2>
+
+                <p>
+                    Explore initiatives and community projects
+                    related to <%= category.category_name %>.
+                </p>
+
+            </div>
+
+        </section>
+
+        <% if (isAdmin) { %>
+
+            <section class="category-admin-actions">
+
+                <a
+                    href="/edit-category/<%= category.category_id %>"
+                    class="btn"
+                >
+                    Edit Category
+                </a>
+
+            </section>
+
+        <% } %>
+
+        <section class="category-projects-section">
+
+            <div class="category-section-heading">
+
+                <h2>Related Service Projects</h2>
+
+                <p>
+                    Discover projects connected to this category.
+                </p>
+
+            </div>
+
+            <% if (projects && projects.length > 0) { %>
+
+                <div class="category-projects-grid">
+
+                    <% projects.forEach(project => { %>
+
+                        <article class="category-project-card">
+
+                            <div class="category-project-icon">
+                                🤝
+                            </div>
+
+                            <div class="category-project-content">
+
+                                <h3>
+                                    <%= project.title %>
+                                </h3>
+
+                                <p>
+                                    Discover more about this community
+                                    service initiative.
+                                </p>
+
+                                <a
+                                    href="/project/<%= project.project_id %>"
+                                    class="category-project-link"
+                                >
+                                    View Project →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    <% }); %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-category-projects">
+
+                    <h3>No Projects Available</h3>
+
+                    <p>
+                        There are currently no service projects
+                        associated with this category.
+                    </p>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <div class="category-back-navigation">
+
+            <a href="/categories" class="cancel-btn">
+                ← Back to Categories
             </a>
+
         </div>
 
-        <% if (projects.length > 0) { %>
-            <h3>Service Projects</h3>
-            <ul>
-                <% projects.forEach(project => { %>
-                    <li>
-                        <a href="/project/<%= project.project_id %>">
-                            <%= project.title %>
-                        </a>
-                    </li>
-                <% }); %>
-            </ul>
-        <% } else { %>
-            <p>No service projects found for this category.</p>
-        <% } %>
     <% } else { %>
-        <p>Category not found.</p>
+
+        <section class="empty-category-details">
+
+            <h2>Category Not Found</h2>
+
+            <p>
+                The requested service category could not be found.
+            </p>
+
+            <a href="/categories" class="btn">
+                Back to Categories
+            </a>
+
+        </section>
+
     <% } %>
+
 </main>
 
 <%- include('partials/footer') %>

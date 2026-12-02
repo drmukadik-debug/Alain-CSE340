@@ -1,3 +1,4 @@
+
 import express from 'express';
 
 import { showHomePage } from './controllers/index.js';
@@ -42,22 +43,35 @@ import {
     requireLogin,
     requireRole,
     showDashboard,
+    buildUsers
 } from './controllers/users.js';
 
 import { testErrorPage } from './controllers/errors.js';
+
 import { organizationValidation } from './validators/organization-validation.js';
 
 const router = express.Router();
 
-// Main routes
+// ==========================================
+// 1. MAIN ROUTES
+// ==========================================
+
 router.get('/', showHomePage);
 
-// Organizations - Public viewing
+// ==========================================
+// 2. ORGANIZATIONS
+// ==========================================
+
+// Public viewing
 router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 
-// Organizations - Admin only
-router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
+// Admin only
+router.get(
+    '/new-organization',
+    requireRole('admin'),
+    showNewOrganizationForm
+);
 
 router.post(
     '/new-organization',
@@ -66,7 +80,11 @@ router.post(
     processNewOrganizationForm
 );
 
-router.get('/edit-organization/:id', requireRole('admin'), showEditOrganizationForm);
+router.get(
+    '/edit-organization/:id',
+    requireRole('admin'),
+    showEditOrganizationForm
+);
 
 router.post(
     '/edit-organization/:id',
@@ -75,12 +93,20 @@ router.post(
     processEditOrganizationForm
 );
 
-// Categories - Public viewing
+// ==========================================
+// 3. CATEGORIES
+// ==========================================
+
+// Public viewing
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 
-// Categories - Admin only
-router.get('/new-category', requireRole('admin'), showNewCategoryForm);
+// Admin only
+router.get(
+    '/new-category',
+    requireRole('admin'),
+    showNewCategoryForm
+);
 
 router.post(
     '/new-category',
@@ -89,7 +115,11 @@ router.post(
     processNewCategoryForm
 );
 
-router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
+router.get(
+    '/edit-category/:id',
+    requireRole('admin'),
+    showEditCategoryForm
+);
 
 router.post(
     '/edit-category/:id',
@@ -98,7 +128,11 @@ router.post(
     processEditCategoryForm
 );
 
-// Assign Categories to Projects - Admin only
+// ==========================================
+// 4. ASSIGN CATEGORIES TO PROJECTS
+// ==========================================
+
+// Admin only
 router.get(
     '/assign-categories/:projectId',
     requireRole('admin'),
@@ -111,12 +145,20 @@ router.post(
     processAssignCategoriesForm
 );
 
-// Projects - Public viewing
+// ==========================================
+// 5. PROJECTS
+// ==========================================
+
+// Public viewing
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
 
-// Projects - Admin only
-router.get('/new-project', requireRole('admin'), showNewProjectForm);
+// Admin only
+router.get(
+    '/new-project',
+    requireRole('admin'),
+    showNewProjectForm
+);
 
 router.post(
     '/new-project',
@@ -125,7 +167,11 @@ router.post(
     processNewProjectForm
 );
 
-router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
+router.get(
+    '/edit-project/:id',
+    requireRole('admin'),
+    showEditProjectForm
+);
 
 router.post(
     '/edit-project/:id',
@@ -134,20 +180,49 @@ router.post(
     processEditProjectForm
 );
 
-// User registration routes
+// ==========================================
+// 6. USER REGISTRATION
+// ==========================================
+
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
 
-// User login routes
+// ==========================================
+// 7. USER LOGIN AND LOGOUT
+// ==========================================
+
 router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 
-// Protected dashboard route
-router.get('/dashboard', requireLogin, showDashboard);
+// ==========================================
+// 8. PROTECTED DASHBOARD
+// ==========================================
 
-// Error-handling routes
+router.get(
+    '/dashboard',
+    requireLogin,
+    showDashboard
+);
+
+// ==========================================
+// 9. USER MANAGEMENT - ADMIN ONLY
+// ==========================================
+
+router.get(
+    '/users',
+    requireRole('admin'),
+    buildUsers
+);
+
+// ==========================================
+// 10. ERROR HANDLING
+// ==========================================
+
 router.get('/test-error', testErrorPage);
 
-// Export router
+// ==========================================
+// EXPORT ROUTER
+// ==========================================
+
 export default router;

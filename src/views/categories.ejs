@@ -1,10 +1,12 @@
 
 <%- include('partials/header') %>
 
-<main class="container page-content">
+<main class="categories-container">
 
-    <section class="page-intro">
-        <p class="eyebrow">Discover ways to serve</p>
+    <section class="categories-heading">
+
+        <p class="eyebrow">SERVICE NETWORK</p>
+
         <h1><%= title %></h1>
 
         <p>
@@ -12,35 +14,65 @@
             and find an opportunity to contribute.
         </p>
 
-        <div class="category-page-actions">
-            <a href="/new-category" class="new-category-btn">
+        <% if (isAdmin) { %>
+            <a href="/new-category" class="btn">
                 + New Category
             </a>
-        </div>
+        <% } %>
+
     </section>
 
-    <section class="category-grid">
+    <% if (categories && categories.length > 0) { %>
 
-        <% categories.forEach(category => { %>
+        <section class="categories-grid">
 
-            <article class="category-card">
+            <% categories.forEach(category => { %>
 
-                <div class="category-icon" aria-hidden="true">🌱</div>
+                <article class="category-card">
 
-                <h2>
-                    <a href="/category/<%= category.category_id %>" class="category-link">
-                        <%= category.category_name %>
-                    </a>
-                </h2>
+                    <div class="category-icon" aria-hidden="true">
+                        🌱
+                    </div>
 
-                <p>
-                    Explore service projects and opportunities
-                    related to <%= category.category_name %>.
-                </p>
+                    <div class="category-card-content">
 
-            </article>
+                        <h2>
+                            <%= category.category_name %>
+                        </h2>
 
-        <% }); %>
+                        <p>
+                            Explore service projects and opportunities
+                            related to <%= category.category_name %>.
+                        </p>
+
+                        <a
+                            href="/category/<%= category.category_id %>"
+                            class="category-link"
+                        >
+                            Explore Category →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            <% }); %>
+
+        </section>
+
+    <% } else { %>
+
+        <section class="empty-categories-page">
+
+            <h2>No Categories Found</h2>
+
+            <p>
+                There are currently no service categories available.
+            </p>
+
+        </section>
+
+    <% } %>
 
 </main>
 

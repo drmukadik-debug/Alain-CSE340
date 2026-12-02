@@ -1,71 +1,173 @@
 
 <%- include('partials/header') %>
 
-<main class="container page-content">
+<main class="project-details-container">
 
-    <h1><%= title %></h1>
+    <section class="project-details-heading">
+
+        <p class="eyebrow">SERVICE NETWORK</p>
+
+        <h1><%= title %></h1>
+
+        <p>
+            Explore the project information, its partner organization
+            and the categories associated with this initiative.
+        </p>
+
+    </section>
 
     <% if (project) { %>
 
-        <p>
-            <a href="/edit-project/<%= project.project_id %>">
-                Edit Project
-            </a>
-            |
-            <a href="/assign-categories/<%= project.project_id %>">
-                Edit Categories
-            </a>
-        </p>
+        <% if (isAdmin) { %>
+            <section class="project-admin-actions">
 
-        <section class="project-details">
-
-            <h2><%= project.title %></h2>
-
-            <p>
-                <strong>Description:</strong>
-                <%= project.description %>
-            </p>
-
-            <p>
-                <strong>Date:</strong>
-                <%= project.date %>
-            </p>
-
-            <p>
-                <strong>Location:</strong>
-                <%= project.location %>
-            </p>
-
-            <p>
-                <strong>Organization:</strong>
-                <a href="/organization/<%= project.organization_id %>">
-                    <%= project.organization_name %>
+                <a
+                    href="/edit-project/<%= project.project_id %>"
+                    class="btn"
+                >
+                    Edit Project
                 </a>
-            </p>
 
-            <section class="project-categories">
-                <h3>Categories</h3>
-
-                <% if (categories && categories.length > 0) { %>
-                    <ul>
-                        <% categories.forEach(category => { %>
-                            <li>
-                                <a href="/category/<%= category.category_id %>">
-                                    <%= category.category_name %>
-                                </a>
-                            </li>
-                        <% }); %>
-                    </ul>
-                <% } else { %>
-                    <p>No categories assigned to this project.</p>
-                <% } %>
+                <a
+                    href="/assign-categories/<%= project.project_id %>"
+                    class="secondary-btn"
+                >
+                    Edit Categories
+                </a>
 
             </section>
+        <% } %>
+
+        <section class="project-information-card">
+
+            <div class="project-information-header">
+                <div class="project-information-icon">
+                    <span>🤝</span>
+                </div>
+
+                <div>
+                    <p class="project-label">SERVICE PROJECT</p>
+                    <h2><%= project.title %></h2>
+                </div>
+            </div>
+
+            <div class="project-description-section">
+
+                <h3>About This Project</h3>
+
+                <p><%= project.description %></p>
+
+            </div>
+
+            <div class="project-meta-grid">
+
+                <div class="project-meta-item">
+
+                    <span class="meta-icon">📅</span>
+
+                    <div>
+                        <h4>Date</h4>
+                        <p>
+                            <%= new Date(project.date).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                timeZone: 'UTC'
+                            }) %>
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="project-meta-item">
+
+                    <span class="meta-icon">📍</span>
+
+                    <div>
+                        <h4>Location</h4>
+                        <p><%= project.location %></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="project-organization-section">
+
+                <h3>Partner Organization</h3>
+
+                <a
+                    href="/organization/<%= project.organization_id %>"
+                    class="organization-detail-link"
+                >
+                    <span>🏢</span>
+                    <%= project.organization_name %>
+                    <span>→</span>
+                </a>
+
+            </div>
 
         </section>
 
+        <section class="project-categories-section">
+
+            <div class="project-section-heading">
+
+                <h2>Project Categories</h2>
+
+                <p>
+                    Explore the categories associated with this project.
+                </p>
+
+            </div>
+
+            <% if (categories && categories.length > 0) { %>
+
+                <div class="project-category-list">
+
+                    <% categories.forEach(category => { %>
+
+                        <a
+                            href="/category/<%= category.category_id %>"
+                            class="project-category-tag"
+                        >
+                            <span>✓</span>
+                            <%= category.category_name %>
+                        </a>
+
+                    <% }); %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-categories">
+                    <p>No categories assigned to this project.</p>
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <div class="project-back-navigation">
+
+            <a href="/projects" class="cancel-btn">
+                ← Back to Projects
+            </a>
+
+        </div>
+
     <% } else { %>
-        <p>Project not found.</p>
+
+        <section class="empty-project-details">
+            <h2>Project Not Found</h2>
+            <p>The requested service project could not be found.</p>
+
+            <a href="/projects" class="btn">
+                Back to Projects
+            </a>
+        </section>
+
     <% } %>
 
 </main>

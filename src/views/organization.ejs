@@ -1,21 +1,159 @@
+
 <%- include('partials/header') %>
-<main>
-    <h1><%= title %></h1>
 
-    <h2><%= organizationDetails.name %></h2>
-    <img src="/images/<%= organizationDetails.logo_filename %>" alt="<%= organizationDetails.name %> logo">
+<main class="organization-details-container">
 
-    <p>Description: <%= organizationDetails.description %></p>
-    <p>
-        <a href="/edit-organization/<%= organizationDetails.organization_id %>">
-        Edit Organization</a>
-    </p>
+    <section class="details-heading">
 
-    <h3>Service Projects</h3>
-    <ul>
-        <% projects.forEach(project => { %>
-            <li><a href="/project/<%= project.project_id %>"><%= project.title %></a></li>
-        <% }) %>
-    </ul>
+        <p class="eyebrow">SERVICE NETWORK</p>
+
+        <h1><%= title %></h1>
+
+        <p>
+            Discover this organization's mission,
+            activities and service projects.
+        </p>
+
+    </section>
+
+    <% if (organizationDetails) { %>
+
+        <section class="organization-details-card">
+
+            <div class="organization-details-image">
+
+                <img
+                    src="/images/<%= organizationDetails.logo_filename %>"
+                    alt="<%= organizationDetails.name %> logo"
+                >
+
+            </div>
+
+            <div class="organization-details-content">
+
+                <p class="organization-label">
+                    PARTNER ORGANIZATION
+                </p>
+
+                <h2><%= organizationDetails.name %></h2>
+
+                <p class="organization-description">
+                    <%= organizationDetails.description %>
+                </p>
+
+                <% if (isAdmin) { %>
+
+                    <div class="organization-actions">
+
+                        <a
+                            href="/edit-organization/<%= organizationDetails.organization_id %>"
+                            class="btn"
+                        >
+                            Edit Organization
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+        <section class="organization-projects">
+
+            <div class="section-heading">
+
+                <h2>Service Projects</h2>
+
+                <p>
+                    Explore the projects associated with this organization.
+                </p>
+
+            </div>
+
+            <% if (projects && projects.length > 0) { %>
+
+                <div class="project-list">
+
+                    <% projects.forEach(project => { %>
+
+                        <article class="project-list-card">
+
+                            <div class="project-list-icon">
+                                <span>🤝</span>
+                            </div>
+
+                            <div class="project-list-content">
+
+                                <p class="project-label">
+                                    SERVICE PROJECT
+                                </p>
+
+                                <h3>
+                                    <a href="/project/<%= project.project_id %>">
+                                        <%= project.title %>
+                                    </a>
+                                </h3>
+
+                            </div>
+
+                            <a
+                                href="/project/<%= project.project_id %>"
+                                class="project-view-link"
+                            >
+                                View Project →
+                            </a>
+
+                        </article>
+
+                    <% }); %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-projects">
+
+                    <h3>No Projects Available</h3>
+
+                    <p>
+                        There are currently no service projects
+                        associated with this organization.
+                    </p>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <div class="back-navigation">
+
+            <a href="/organizations" class="cancel-btn">
+                ← Back to Organizations
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+        <section class="empty-projects">
+
+            <h2>Organization Not Found</h2>
+
+            <p>
+                The requested organization could not be found.
+            </p>
+
+            <a href="/organizations" class="btn">
+                Back to Organizations
+            </a>
+
+        </section>
+
+    <% } %>
+
 </main>
+
 <%- include('partials/footer') %>
